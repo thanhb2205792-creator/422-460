@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Sát Hạch CNTT - Phần 13 (Câu 422-460)</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #0d6efd;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-size: 22px;
+        }
+        .question-block {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid #0d6efd;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .option-label:hover {
+            background: #f1f7ff;
+            border-color: #0d6efd;
+        }
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .btn {
+            flex: 1;
+            padding: 15px;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-transform: uppercase;
+        }
+        .btn-submit { background: #0d6efd; }
+        .btn-submit:hover { background: #0b5ed7; }
+        
+        .btn-retry-failed { 
+            background: #dc3545; 
+            display: none; 
+        }
+        .btn-retry-failed:hover { background: #bb2d3b; }
+
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e2e3e5;
+            border: 2px solid #6c757d;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #383d41;
+        }
+        .correct-answer {
+            background: #d1e7dd !important;
+            border-color: #198754 !important;
+            font-weight: bold;
+            color: #0f5132;
+        }
+        .wrong-answer {
+            background: #f8d7da !important;
+            border-color: #dc3545 !important;
+            color: #842029;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>BỘ CÂU HỎI ÔN THI SÁT HẠCH CNTT (CÂU 422 - 460)</h1>
+    <div id="quiz"></div>
+    
+    <div id="result" class="result-box"></div>
+
+    <div class="action-buttons">
+        <button class="btn btn-submit" id="submit-btn" onclick="checkAnswers()">Nộp bài & Xem kết quả</button>
+        <button class="btn btn-retry-failed" id="retry-btn" onclick="filterWrongQuestions()">Làm lại các câu sai</button>
+    </div>
+</div>
+
+<script>
+const quizData = [
+    {
+        q: "Trong bảng tính Excel, hàm nào sau đây cho phép tính tổng các giá trị kiểu số thỏa mãn một điều kiện cho trước:",
+        a: ["COUNTIF", "SUM", "COUNT", "SUMIF"],
+        correct: 3
+    },
+    {
+        q: "Khi nhập dữ liệu vào bảng tính Excel thì:",
+        a: ["Dữ liệu kiểu ký tự sẽ mặc định căn lề trái", "Dữ liệu kiểu thời gian sẽ mặc định căn lề trái", "Dữ liệu kiểu ngày tháng sẽ mặc định căn lề trái", "Dữ liệu kiểu số sẽ mặc định căn lề trái"],
+        correct: 0
+    },
+    {
+        q: "Virus tin học là gì ?",
+        a: ["Tất cả đều đúng", "Có khả năng phá hoại đối với các sản phẩm tin học", "Là một chương trình máy tính do con người tạo ra", "Có khả năng tự dấu kín, tự sao chép để lây lan"],
+        correct: 0
+    },
+    {
+        q: "Trong MS PowerPoint, tổ hợp phím gõ tắt nào để thêm 1 Slide giống hệt Slide trước?",
+        a: ["Alt+I+D", "Ctrl+T+A", "Alt+Shift+D", "Ctrl+Alt+D"],
+        correct: 0
+    },
+    {
+        q: "Trong khi đang ở chế độ Slide Show muốn ngưng trình chiếu chuyển về chế độ màn hình ban đầu trước khi trình chiếu",
+        a: ["Nhấp chuột phải tại vị trí bất kỳ trên Slide; chọn See All Slides", "Không chuyển về chế độ màn hình ban đầu được", "Nhấp chuột phải tại vị trí bất kỳ trên Slide; chọn Exit", "Nhấp chuột phải tại vị trí bất kỳ trên Slide; chọn End Show"],
+        correct: 3
+    },
+    {
+        q: "Cho biết kết quả của công thức: =INT(7*5/2)",
+        a: ["Một giá trị khác", "17", "2.5", "35"],
+        correct: 1
+    },
+    {
+        q: "Trong bảng tính MS Excel, cho biết kết quả của công thức: =MAX(3,14,ABS(-25),5)",
+        a: ["5", "25", "3", "14"],
+        correct: 1
+    },
+    {
+        q: "Chèn thêm một đoạn phim Video có sẵn trong máy tính cá nhân vào Slide của bài thuyết trình trong MS PowerPoint thực hiện như sau",
+        a: ["Chọn Tab Design; nhấp chọn Video trong nhóm lệnh Customize; Open Video...", "Chọn Tab Design; nhấp chọn Video trong nhóm lệnh Media; chọn tiếp Video on My PC...", "Chọn Tab Insert; nhấp chọn Video trong nhóm lệnh Media; chọn tiếp Video on My PC...", "Chọn Tab Insert; nhấp chọn Video trong nhóm lệnh Links; Open Video..."],
+        correct: 2
+    },
+    {
+        q: "Cho dữ liệu ở các ô như sau: A1=\"2\"; A2=\"A\", A3=\"5\"; A4 không có dữ liệu; A5=\"B\"; A6=\"C\". Cho biết kết quả của công thức: =COUNTBLANK(A1:A6)",
+        a: ["1", "2", "5", "3"],
+        correct: 0
+    },
+    {
+        q: "Trong MS PowerPoint, để tạo màu nền cho một Slide trong bài thuyết trình đang mở ta thực hiện",
+        a: ["Home; nhấp chuột chọn mẫu có sẵn trong nhóm Themes trong nhóm Customize", "Insert; nhấp chuột chọn mẫu có sẵn trong nhóm Themes trong nhóm Customize", "Tab Design; nhấp chuột chọn Format Background trong nhóm Customize", "Insert; nhấp chuột chọn Format Background trong nhóm Customize"],
+        correct: 2
+    },
+    {
+        q: "Muốn chuyển một tập tin của PowerPoint (.pptx) sang .pdf ta thực hiện",
+        a: ["Tab View; chọn Create PDF/XPS trong mục Show", "Tab File; chọn Share; nhắp Publish Slide; chọn PDF/XPS", "Tab File; chọn Export; nhấp Create PDF/XPS; Nhập tên file trong mục File name; nhắp Publish", "Tab File; chọn Options; nhấp Save files in format PDF/XPS; Nhập tên file trong mục File name; nhắp nút lệnh Save"],
+        correct: 2
+    },
+    {
+        q: "Trong cửa sổ Windows, Standard bar là:",
+        a: ["Thanh thực đơn", "Thanh tiêu đề", "Thanh trạng thái", "Thanh công cụ chuẩn"],
+        correct: 3
+    },
+    {
+        q: "Để đọc được tập tin có định dạng (*.PDF) ta sử dụng những phần mềm nào sau đây:",
+        a: ["Microsoft Word", "Foxit Reader", "Microsoft Excel", "Microsoft Powerpoint"],
+        correct: 1
+    },
+    {
+        q: "Trong hệ điều hành Windows, muốn đóng cửa sổ chương trình ứng dụng đang làm việc ta thực hiện:",
+        a: ["Alt + F4", "Alt + F2", "Ctrl + F3", "Ctrl + F4"],
+        correct: 0
+    },
+    {
+        q: "Thao tác nào sau đây được dùng để chọn nhiều đối tượng không liên tiếp nhau trong hệ điều hành Windows:",
+        a: ["Nháy chuột phải vào từng đối tượng", "Nháy chuột vào từng đối tượng", "Nhấn phím Ctrl và chọn từng đối tượng", "Nhấn phím Shift và chọn từng đối tượng"],
+        correct: 2
+    },
+    {
+        q: "Cho biết phím chức năng dùng để chuyển qua lại các cửa sổ đang mở trong Windows:",
+        a: ["Shift + Tab", "Alt + Enter", "Alt + Tab", "Ctrl + Tab"],
+        correct: 2
+    },
+    {
+        q: "Thiết bị nào sau đây của máy tính không thuộc nhóm thiết bị xuất dữ liệu:",
+        a: ["Máy quét", "Máy Projector", "Màn hình", "Máy in"],
+        correct: 0
+    },
+    {
+        q: "Hệ điều hành nào dưới đây không phải là hệ điều hành đa nhiệm:",
+        a: ["Tất cả đều sai", "Windows 8", "Unix", "MS-DOS"],
+        correct: 3
+    },
+    {
+        q: "Trong hệ điều hành Windows, thanh hiển thị tên chương trình và nằm trên cùng của một cửa sổ được gọi là:",
+        a: ["Thanh công cụ chuẩn (Standard Bar)", "Thanh tiêu đề (Title Bar)", "Thanh công cụ vẽ (Drawing)", "Thanh trạng thái (Status Bar)"],
+        correct: 1
+    },
+    {
+        q: "Cho dữ liệu ở các ô như sau: A1=\"Chao ban\"; A2=\"A\"; A3; A4 không có dữ liệu; A5=\"B\"; A6=\"C\". Cho biết kết quả của công thức: =COUNTA(A1:A6)",
+        a: ["4", "1", "2", "6"],
+        correct: 0
+    },
+    {
+        q: "Các tập tin sau khi được chọn và xoá bằng tổ hợp phím Shift+Delete:",
+        a: ["Có thể được hồi phục khi mở My Computer", "Chỉ có tệp văn bản .DOC là có thể hồi phục", "Có thể được hồi phục khi mở Recycle Bin", "Không thể hồi phục chúng được nữa"],
+        correct: 3
+    },
+    {
+        q: "Muốn thay đổi các thông số hệ thống trong hệ điều hành Windows như múi giờ, đơn vị tiền tệ, cách viết số, ... ta sử dụng chương trình nào trong các chương trình sau:",
+        a: ["System Tools", "Microsoft Paint", "Control Panel", "Control Setting"],
+        correct: 2
+    },
+    {
+        q: "Trong MS PowerPoint, nếu chọn một số trang (Slide) nào đó trong bài thuyết trình để thực hiện việc trình chiếu, ta thực hiện",
+        a: ["Chọn Tab View; Chọn lệnh Custom Slide Show trong nhóm lệnh Start Slide Show; Đánh dấu chọn những Slide muốn trình chiếu trong hộp thoại Custom Show", "Chọn Tab View; Chọn lệnh Custom Slide trong nhóm lệnh Show; Đánh dấu chọn những Slide muốn trình chiếu trong hộp thoại Define Custom Show", "Chọn Tab Slide Show; Chọn lệnh Custom Slide Show trong nhóm lệnh Start Slide Show; Chọn Custom Shows; Nhắp lệnh New; Đánh dấu chọn những Slide muốn trình chiếu trong hộp thoại Define Custom Show", "Chọn Tab Slide Show; Chọn lệnh Custom Slide Show trong nhóm lệnh Start Slide Show; Đánh dấu chọn những Slide muốn trình chiếu trong hộp thoại Custom Show"],
+        correct: 2
+    },
+    {
+        q: "Thuật ngữ MultiMedia là:",
+        a: ["Truyền thông qua hình ảnh", "Truyền thông đa phương tiện", "Phương tiện truyền thông", "Phương tiện di động"],
+        correct: 1
+    },
+    {
+        q: "Ổ đĩa cứng là:",
+        a: ["Thiết bị lưu trữ ngoài", "Là bộ nhớ trong", "Thiết bị nhập/xuất dữ liệu", "Thiết bị lưu trữ trong vì nó ở bên trong vỏ máy"],
+        correct: 0
+    },
+    {
+        q: "Để chuyển đổi FONT chữ bạn dùng phần mềm nào sau đây:",
+        a: ["MS Word", "Unikey", "Foxit reader", "MS Paint"],
+        correct: 1
+    },
+    {
+        q: "Cho biết kết quả của công thức sau: =IF(\"m\" > \"a\",\"Lon hon\", \"Nho hon\")",
+        a: ["Nho hon", "TRUE", "FALSE", "Lon hon"],
+        correct: 3
+    },
+    {
+        q: "Trong cửa sổ Windows explore, nhấn giữ phím nào khi muốn chọn nhiều đối tượng liên tiếp nhau:",
+        a: ["Nhấn phím Tab", "Nhấn phím Enter", "Nhấn phím Ctrl", "Nhấn phím Shift"],
+        correct: 3
+    },
+    {
+        q: "Chữ viết tắt MB thường gặp trong các tài liệu về máy tính có nghĩa là:",
+        a: ["Là đơn vị đo khả năng lưu trữ", "Là đơn vị đo cường độ âm thanh", "Là đơn vị đo độ phân giải màn hình", "Tất cả đều sai"],
+        correct: 0
+    },
+    {
+        q: "Trong cửa sổ Windows, Menu bar là:",
+        a: ["Thanh tiêu đề", "Thanh địa chỉ", "Thanh thực đơn", "Thanh trạng thái"],
+        correct: 2
+    },
+    {
+        q: "Cho biết kết quả của công thức sau: =MID(\"Dai hoc-Can Tho\",7,LEN(\"Dai hoc\")-10)",
+        a: ["hoc", "Tho", "-Ca", "Thông báo lỗi"],
+        correct: 3
+    },
+    {
+        q: "Trong môi trường Windows bạn có thể chạy cùng lúc:",
+        a: ["Chạy được 2 chương trình", "Một chương trình duy nhất", "Chạy tối đa 4 chương trình", "Nhiều chương trình"],
+        correct: 3
+    },
+    {
+        q: "Trong bảng tính Excel, tại ô A2 có sẵn giá trị số 10; Tại ô B2 gõ vào công thức =PRODUCT(A2,5) thì nhận được kết quả:",
+        a: ["2", "10", "50", "Trả về:"],
+        correct: 2
+    },
+    {
+        q: "Chọn câu phát biểu đúng về việc tạo hiệu ứng hoạt hình (Animations) cho các đối tượng trong Slide",
+        a: ["Tạo hiệu ứng hoạt hình (Animations) nhằm giúp người xem hiểu được từng bước của một tiến trình", "Tạo hiệu ứng hoạt hình (Animations) nhằm giúp bài thuyết trình trở nên sinh động hơn", "Tất cả đều đúng", "Tạo hiệu ứng hoạt hình (Animations) nhằm nhấn mạnh hoặc gây chú ý cho người xem"],
+        correct: 2
+    },
+    {
+        q: "Cho biết kết quả của công thức: =IF(LEFT(\"Camau\",1)=\"A\",\"BACLIEU\",\"VINHLONG\")",
+        a: ["Thông báo lỗi", "C", "BACLIEU", "VINHLONG"],
+        correct: 3
+    },
+    {
+        q: "Cho biết kết quả của công thức sau: =IF(25 >= 0, SQRT(25), \"So am\")",
+        a: ["Thông báo lỗi", "So am", "5", "SQRT(25)"],
+        correct: 2
+    },
+    {
+        q: "Trong MS Excel, để đặt tên cho một vùng dữ liệu đã chọn, ta sử dụng chức năng:",
+        a: ["Label", "Create Name", "Range Name", "Define Name"],
+        correct: 3
+    },
+    {
+        q: "Trong MS PowerPoint, muốn sử dụng chức năng thay thế một số ký tự này thành những ký tự khác, ta thực hiện",
+        a: ["Chọn Tab View Chọn Replace trong nhóm Show", "Chọn Tab Home; Chọn Replace trong nhóm Editing", "Chọn Tab Insert Chọn Replace trong nhóm Text", "Trong MS PowerPoint không có chức năng thay thế ký tự"],
+        correct: 1
+    },
+    {
+        q: "Trong MS Excel, muốn chuyển đổi nhanh qua lại giữa địa chỉ tương đối, tuyệt đối và bán tuyệt đối trong công thức, ta sử dụng:",
+        a: ["Phím F4", "Tổ hợp phím Shift + F3", "Phím F2", "Tổ hợp phím Shift + F5"],
+        correct: 0
+    }
+];
+
+let shuffledQuizData = [];
+let wrongQuestionIndexes = [];
+
+function prepareQuizData() {
+    shuffledQuizData = quizData.map((item) => {
+        let optionsWithMeta = item.a.map((optionText, index) => {
+            return { text: optionText, isCorrect: index === item.correct };
+        });
+
+        for (let i = optionsWithMeta.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [optionsWithMeta[i], optionsWithMeta[j]] = [optionsWithMeta[j], optionsWithMeta[i]];
+        }
+
+        let newCorrectIndex = optionsWithMeta.findIndex(opt => opt.isCorrect);
+
+        return {
+            q: item.q,
+            a: optionsWithMeta.map(opt => opt.text),
+            correct: newCorrectIndex
+        };
+    });
+}
+
+function loadQuiz() {
+    const quizContainer = document.getElementById('quiz');
+    let output = '';
+
+    shuffledQuizData.forEach((item, qIndex) => {
+        const questionNumber = qIndex + 422; 
+        output += `
+            <div class="question-block" id="q-block-${qIndex}">
+                <div class="question-text">Câu ${questionNumber}: ${item.q}</div>
+                <div class="options">
+        `;
+        
+        item.a.forEach((option, oIndex) => {
+            const prefix = String.fromCharCode(97 + oIndex); 
+            output += `
+                <label class="option-label" id="label-${qIndex}-${oIndex}">
+                    <input type="radio" name="question${qIndex}" value="${oIndex}">
+                    ${prefix}. ${option}
+                </label>
+            `;
+        });
+
+        output += `
+                </div>
+            </div>
+        `;
+    });
+
+    quizContainer.innerHTML = output;
+}
+
+function checkAnswers() {
+    let score = 0;
+    wrongQuestionIndexes = []; 
+
+    shuffledQuizData.forEach((item, qIndex) => {
+        const block = document.getElementById(`q-block-${qIndex}`);
+        if (block.style.display === 'none') return; 
+
+        const selected = document.querySelector(`input[name="question${qIndex}"]:checked`);
+        
+        item.a.forEach((_, oIndex) => {
+            document.getElementById(`label-${qIndex}-${oIndex}`).classList.remove('correct-answer', 'wrong-answer');
+        });
+
+        document.getElementById(`label-${qIndex}-${item.correct}`).classList.add('correct-answer');
+
+        if (selected) {
+            const answerIndex = parseInt(selected.value);
+            if (answerIndex === item.correct) {
+                score++;
+            } else {
+                document.getElementById(`label-${qIndex}-${answerIndex}`).classList.add('wrong-answer');
+                wrongQuestionIndexes.push(qIndex);
+            }
+        } else {
+            wrongQuestionIndexes.push(qIndex);
+        }
+    });
+
+    const totalQuestionsInTurn = document.querySelectorAll('.question-block:not([style*="display: none"])').length;
+    const resultBox = document.getElementById('result');
+    resultBox.style.display = 'block';
+    resultBox.innerHTML = `Kết quả lượt này: Đúng ${score}/${totalQuestionsInTurn} câu!`;
+
+    const retryBtn = document.getElementById('retry-btn');
+    if (wrongQuestionIndexes.length > 0) {
+        retryBtn.style.display = 'block';
+    } else {
+        retryBtn.style.display = 'none';
+        resultBox.innerHTML += " 🎉 Tuyệt vời! Bạn đã hoàn thành chính xác tất cả các câu hỏi!";
+    }
+    
+    resultBox.scrollIntoView({ behavior: 'smooth' });
+}
+
+function filterWrongQuestions() {
+    shuffledQuizData.forEach((item, qIndex) => {
+        const block = document.getElementById(`q-block-${qIndex}`);
+        
+        if (wrongQuestionIndexes.includes(qIndex)) {
+            block.style.display = 'block';
+
+            let currentOptions = item.a.map((text, idx) => {
+                return { text: text, isCorrect: idx === item.correct };
+            });
+            for (let i = currentOptions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentOptions[i], currentOptions[j]] = [currentOptions[j], currentOptions[i]];
+            }
+            item.a = currentOptions.map(o => o.text);
+            item.correct = currentOptions.findIndex(o => o.isCorrect);
+
+            const optionsContainer = block.querySelector('.options');
+            let optionsHTML = '';
+            item.a.forEach((option, oIndex) => {
+                const prefix = String.fromCharCode(97 + oIndex);
+                optionsHTML += `
+                    <label class="option-label" id="label-${qIndex}-${oIndex}">
+                        <input type="radio" name="question${qIndex}" value="${oIndex}">
+                        ${prefix}. ${option}
+                    </label>
+                `;
+            });
+            optionsContainer.innerHTML = optionsHTML;
+
+        } else {
+            block.style.display = 'none';
+        }
+    });
+
+    document.getElementById('result').style.display = 'none';
+    document.getElementById('retry-btn').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+prepareQuizData();
+loadQuiz();
+</script>
+
+</body>
+</html>
